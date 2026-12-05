@@ -13,7 +13,7 @@
 <main class="wrapper"><div class="head"><h1>Where can we reduce heat in LPU–Phagwara?</h1><p>Explore surface temperatures from satellites. Choose a location to see which cooling option the model recommends.</p></div>
 <nav aria-label="Dashboard"><button data-tab="planner" aria-pressed="true">Map and plan</button><button data-tab="scenarios" aria-pressed="false">Cooling options</button><button data-tab="evidence" aria-pressed="false">How it works</button></nav>
 <noscript><p class="notice">This map shows the 100-unit plan. To change the budget or location, open this file in a browser with JavaScript enabled.</p></noscript>
-<section id="planner"><div class="summary"><div><h3 id="planHeadline">38 locations in the 100-unit plan</h3><p id="planMix">37 locations use reflective roofs. One combines a reflective roof with water-based cooling.</p></div><form id="budgetForm" style="display:flex;flex-wrap:wrap;gap:6px;align-items:end"><label for="budget">Your budget (planning units)<input type="number" id="budget" min="0" step="0.5" value="100" required aria-describedby="budgetHelp" style="width:145px"></label><button type="submit">Build plan</button></form><strong id="budgetTotals" role="status" style="flex-basis:100%">Budget 100 · Used 100 · Left 0 units</strong><small id="budgetHelp" style="flex-basis:100%"></small></div>
+<section id="planner"><div class="summary"><div><h3 id="planHeadline">38 locations in the 100-unit plan</h3><p id="planMix">37 locations use reflective roofs. One combines a reflective roof with water-based cooling.</p></div><form id="budgetForm" style="display:flex;flex-wrap:wrap;gap:6px;align-items:end"><label for="budget">Enter your budget (planning units)<input type="number" id="budget" min="0" step="0.5" value="1000" required aria-describedby="budgetHelp" style="width:145px"></label><button type="submit">Apply my budget</button><div style="flex-basis:100%;display:flex;gap:6px;align-items:center;flex-wrap:wrap">Quick budgets <button type="button" data-budget="100">100</button><button type="button" data-budget="1000">1,000</button><button type="button" data-budget="10000">10,000</button></div></form><strong id="budgetTotals" role="status" style="flex-basis:100%">Budget 100 · Used 100 · Left 0 units</strong><small id="budgetHelp" style="flex-basis:100%"></small></div>
 <div class="cols"><article class="card" id="mapCard"><div class="cardhead"><div><h2 id="mapTitle">Heat and cooling map</h2><p>Punjab · April–June 2025 · Each square covers about 100 × 100 m</p></div></div>
 <div class="switch" aria-label="Map layer"><button data-layer="heat" aria-pressed="true">Surface heat</button><button data-layer="cover" aria-pressed="false">Land cover</button><button data-layer="street" aria-pressed="false">Street map ↗</button></div>
 <div id="offlineMap"><div class="atlasWrap"><svg id="atlas" class="mapSvg" viewBox="0 0 700 420" tabindex="0" role="img" aria-label="Map of LPU–Phagwara. Select a square or choose a location from the list. After zooming in, use the arrow keys to move around.">
@@ -287,6 +287,12 @@ function updatePlan(){
   }));
   drawPins();detail();
   if(zoom>1){centre=[at.get(current).x,at.get(current).y];view()}
+}
+for(const button of document.querySelectorAll('[data-budget]')){
+  button.onclick=()=>{
+    el('budget').value=button.dataset.budget;
+    updatePlan();
+  };
 }
 el('budgetForm').onsubmit=e=>{e.preventDefault();updatePlan()};
 const strategies=Object.keys(descriptions);
